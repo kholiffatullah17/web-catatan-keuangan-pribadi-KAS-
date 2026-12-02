@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catatan Kas & Keuangan Pribadi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <!-- BAGIAN 1: LOGIN / PILIH AKUN -->
+        <div id="login-section" class="card">
+            <h2>Selamat Datang di Catatan Kas</h2>
+            <p>Masukkan nama atau nama akun kas untuk memulai pencatatan.</p>
+            
+            <form id="account-form">
+                <input type="text" id="username-input" placeholder="Contoh: Budi / Kas Toko" required>
+                <button type="submit" class="btn-primary">Masuk / Buat Akun</button>
+            </form>
+
+            <div id="existing-accounts-box" class="hidden">
+                <p class="small-text">Atau pilih akun yang tersimpan:</p>
+                <div id="account-list" class="account-badges"></div>
+            </div>
+        </div>
+
+        <!-- BAGIAN 2: DASHBOARD KEUANGAN -->
+        <div id="dashboard-section" class="hidden">
+            <!-- Header & Kontrol JSON -->
+            <header class="header card">
+                <div>
+                    <span class="badge-user">Akun: <strong id="current-user-display">-</strong></span>
+                    <h1>Buku Kas Pribadi</h1>
+                </div>
+                <div class="header-actions">
+                    <button id="export-json-btn" class="btn-secondary" title="Simpan data ke file .json">⬇ Unduh JSON</button>
+                    <label for="import-json-input" class="btn-secondary" title="Muat data dari file .json">⬆ Muat JSON</label>
+                    <input type="file" id="import-json-input" accept=".json" class="hidden">
+                    <button id="logout-btn" class="btn-danger">Ganti Akun</button>
+                </div>
+            </header>
+
+            <!-- Ringkasan Saldo -->
+            <div class="summary-grid">
+                <div class="card summary-card">
+                    <span>Sisa Saldo</span>
+                    <h2 id="total-balance">Rp 0</h2>
+                </div>
+                <div class="card summary-card income">
+                    <span>Total Pemasukan</span>
+                    <h3 id="total-income">Rp 0</h3>
+                </div>
+                <div class="card summary-card expense">
+                    <span>Total Pengeluaran</span>
+                    <h3 id="total-expense">Rp 0</h3>
+                </div>
+            </div>
+
+            <!-- Form Tambah Catatan -->
+            <div class="card">
+                <h3>Tambah Catatan Baru</h3>
+                <form id="transaction-form" class="tx-form">
+                    <div class="form-group">
+                        <label>Jenis Transaksi</label>
+                        <select id="tx-type" required>
+                            <option value="pemasukan">Pemasukan (+)</option>
+                            <option value="pengeluaran">Pengeluaran (-)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Keterangan / Catatan</label>
+                        <input type="text" id="tx-desc" placeholder="Contoh: Gaji Bulanan / Beli Makan" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nominal (Rp)</label>
+                        <input type="number" id="tx-amount" placeholder="50000" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tanggal</label>
+                        <input type="date" id="tx-date" required>
+                    </div>
+                    <button type="submit" class="btn-primary full-width">Simpan Catatan</button>
+                </form>
+            </div>
+
+            <!-- Daftar Riwayat Transaksi -->
+            <div class="card">
+                <div class="list-header">
+                    <h3>Riwayat Catatan Keuangan</h3>
+                    <button id="view-json-btn" class="btn-text">Lihat Struktur JSON</button>
+                </div>
+                <div class="table-responsive">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Keterangan</th>
+                                <th>Jenis</th>
+                                <th>Nominal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transaction-list">
+                            <!-- Data transaksi akan dirender di sini -->
+                        </tbody>
+                    </table>
+                </div>
+                <p id="empty-msg" class="empty-state">Belum ada catatan transaksi untuk akun ini.</p>
+            </div>
+
+            <!-- Modal Preview JSON -->
+            <div id="json-preview-box" class="card hidden">
+                <div class="list-header">
+                    <h3>Preview Data JSON</h3>
+                    <button id="close-json-btn" class="btn-text">Tutup</button>
+                </div>
+                <pre id="json-code-display"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
